@@ -1,7 +1,7 @@
 :root {
     --bg-main: #070709;
     --bg-card: rgba(18, 18, 23, 0.72);
-    --bg-card-hover: rgba(28, 28, 36, 0.85);
+    --bg-card-hover: rgba(28, 28, 36, 0.88);
     --border-subtle: rgba(255, 255, 255, 0.08);
     --border-strong: rgba(255, 255, 255, 0.22);
     --text-primary: #f4f4f6;
@@ -34,7 +34,6 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* Background Grid & Ambient Glow */
 .bg-grid {
     position: fixed;
     inset: 0;
@@ -62,7 +61,6 @@ body {
     pointer-events: none;
 }
 
-/* Mobile-First Container */
 .container {
     width: 100%;
     max-width: 1020px;
@@ -70,7 +68,6 @@ body {
     padding: 0 20px;
 }
 
-/* Floating Navigation Dock */
 header {
     position: fixed;
     top: 18px;
@@ -115,7 +112,6 @@ nav::-webkit-scrollbar {
     color: var(--accent-emerald);
 }
 
-/* Default visible state for header buttons */
 nav a.nav-link {
     color: #d4d4d8;
     background: rgba(255, 255, 255, 0.03);
@@ -135,7 +131,6 @@ nav a.nav-link:hover {
     border-color: rgba(255, 255, 255, 0.22);
 }
 
-/* BRIGHT WHITE GLOW FOR ACTIVE STAGE IN HEADER */
 nav a.nav-link.active,
 nav a.nav-link.active:hover {
     background: #ffffff !important;
@@ -143,27 +138,6 @@ nav a.nav-link.active:hover {
     border-color: #ffffff !important;
     font-weight: 600;
     box-shadow: 0 0 20px rgba(255, 255, 255, 0.65), 0 0 6px rgba(255, 255, 255, 0.9) !important;
-}
-
-.nav-icon-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid var(--border-subtle);
-    color: var(--text-primary);
-    transition: all 0.2s ease;
-    flex-shrink: 0;
-}
-
-.nav-icon-btn:hover {
-    background: #ffffff;
-    color: #070709;
-    border-color: #ffffff;
-    transform: translateY(-1px);
 }
 
 .nav-cta {
@@ -188,7 +162,6 @@ nav a.nav-link.active:hover {
     transform: translateY(-1px);
 }
 
-/* Hero Section */
 .hero {
     padding: 135px 0 70px;
     display: flex;
@@ -332,7 +305,6 @@ nav a.nav-link.active:hover {
     transform: translateY(-2px);
 }
 
-/* Sections & Active Stage White Highlight */
 .section {
     padding: 60px 0;
     transition: opacity 0.3s ease;
@@ -378,7 +350,6 @@ nav a.nav-link.active:hover {
     transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* When user is on this stage, highlight the section header in white */
 .track-section.section-active .mono-index {
     background: #ffffff;
     color: #070709;
@@ -403,7 +374,6 @@ nav a.nav-link.active:hover {
     max-width: 600px;
 }
 
-/* Spotlight Cards */
 .spotlight-card {
     position: relative;
     background: var(--bg-card);
@@ -411,7 +381,7 @@ nav a.nav-link.active:hover {
     border-radius: 16px;
     padding: 24px;
     overflow: hidden;
-    transition: border-color 0.25s ease, transform 0.25s ease;
+    transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
     backdrop-filter: blur(12px);
 }
 
@@ -438,7 +408,21 @@ nav a.nav-link.active:hover {
     transform: translateY(-2px);
 }
 
-/* 01. Engineering Domains Grid */
+/* Clickable Projects styling */
+.clickable-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.clickable-card:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(16, 185, 129, 0.4);
+}
+
 .domains-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -513,7 +497,6 @@ nav a.nav-link.active:hover {
     color: var(--accent-emerald);
 }
 
-/* 02. Filter Tabs & Tech Stack */
 .filter-tabs {
     position: relative;
     z-index: 10;
@@ -649,17 +632,10 @@ nav a.nav-link.active:hover {
     margin-left: 2px;
 }
 
-/* 03. Projects Grid */
 .projects-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 20px;
-}
-
-.project-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
 }
 
 .project-card.hidden {
@@ -752,7 +728,6 @@ nav a.nav-link.active:hover {
     color: var(--text-secondary);
 }
 
-/* 04. GitHub & Live Activity Section */
 .gh-profile-bar {
     display: flex;
     flex-direction: column;
@@ -958,7 +933,6 @@ nav a.nav-link.active:hover {
     color: #34d399;
 }
 
-/* Contact CTA */
 .contact-card {
     text-align: center;
     padding: 52px 24px;
@@ -1016,7 +990,6 @@ footer a:hover {
     color: #ffffff;
 }
 
-/* Responsive Breakpoints (Mobile-First) */
 @media (min-width: 640px) {
     .stack-row {
         grid-template-columns: 220px 1fr;
@@ -1053,4 +1026,23 @@ footer a:hover {
     .spotlight-card {
         padding: 26px;
     }
+}
+
+.static-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.live-tag {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    transition: all 0.2s ease;
+}
+
+.clickable-card:hover .live-tag {
+    background: #ffffff;
+    color: #070709;
+    border-color: #ffffff;
 }

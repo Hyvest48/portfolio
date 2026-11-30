@@ -3,7 +3,6 @@
         if (window.__PORTFOLIO_READY__) return;
         window.__PORTFOLIO_READY__ = true;
 
-        // 1. Cursor Spotlight Effect on Cards
         document.querySelectorAll('.spotlight-card').forEach(card => {
             card.addEventListener('mousemove', e => {
                 const rect = card.getBoundingClientRect();
@@ -12,7 +11,6 @@
             });
         });
 
-        // 2. Scroll-Spy for Header Stage Highlight
         const sections = document.querySelectorAll('.track-section');
 
         function updateStageOnScroll() {
@@ -44,7 +42,6 @@
         window.addEventListener('scroll', updateStageOnScroll, { passive: true });
         updateStageOnScroll();
 
-        // 3. GitHub Live Activity & Repositories Fetcher (@Hyvest48)
         const GH_USER = 'Hyvest48';
         const reposCountEl = document.getElementById('gh-repos-count');
         const followersCountEl = document.getElementById('gh-followers-count');
